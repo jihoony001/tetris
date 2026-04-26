@@ -5,7 +5,6 @@ import { AudioManager } from './audio.js';
 
 const COLS = 10;
 const ROWS = 20;
-const CELL = 30;
 
 class Game {
   constructor() {
@@ -32,8 +31,51 @@ class Game {
     this.flashTimer = 0;
     this.animId = null;
 
+    this.cellSize = 30;
+    this.miniSize = 22;
+
+    window.addEventListener('resize', () => this._resize());
+    this._resize();
     this._initEvents();
     this._updateUI();
+  }
+
+  _resize() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const mobile = vw < 640;
+
+    let cell;
+    if (mobile) {
+      const byW = Math.floor((vw - 16) / COLS);
+      const byH = Math.floor((vh - 175) / ROWS);
+      cell = Math.max(16, Math.min(byW, byH));
+    } else {
+      const byH = Math.floor((vh - 40) * 0.92 / ROWS);
+      const byW = Math.floor((vw - 300) / COLS);
+      cell = Math.max(24, Math.min(byH, byW, 48));
+    }
+
+    this.cellSize = cell;
+    this.miniSize = Math.max(15, Math.round(cell * 0.7));
+
+    this.boardCanvas.width = COLS * cell;
+    this.boardCanvas.height = ROWS * cell;
+
+    const mw = this.miniSize * 5;
+    const mh = Math.round(this.miniSize * 4.6);
+    this.nextCanvas.width = mw;
+    this.nextCanvas.height = mh;
+    this.holdCanvas.width = mw;
+    this.holdCanvas.height = mh;
+
+    const panelW = mobile ? COLS * cell : Math.max(100, cell * 4);
+    document.getElementById('side-left').style.width = panelW + 'px';
+    document.getElementById('side-right').style.width = panelW + 'px';
+    if (mobile) {
+      document.getElementById('mobile-controls').style.width = (COLS * cell) + 'px';
+    }
+
     this._render();
   }
 
@@ -268,8 +310,9 @@ class Game {
 
   _render() {
     const ctx = this.ctx;
+    const cell = this.cellSize;
     ctx.clearRect(0, 0, this.boardCanvas.width, this.boardCanvas.height);
-    this.board.draw(ctx, CELL, this.flashRows);
+    this.board.draw(ctx, cell, this.flashRows);
 
     if (this.current && this.state === 'playing') {
       const gy = this.current.getGhostY(this.board);
@@ -278,7 +321,7 @@ class Game {
           for (let c = 0; c < this.current.shape[r].length; c++) {
             if (!this.current.shape[r][c]) continue;
             const py = gy + r;
-            if (py >= 0) drawCell(ctx, (this.current.x + c) * CELL, py * CELL, CELL, this.current.color, 0.2);
+            if (py >= 0) drawCell(ctx, (this.current.x + c) * cell, py * cell, cell, this.current.color, 0.2);
           }
         }
       }
@@ -286,7 +329,7 @@ class Game {
         for (let c = 0; c < this.current.shape[r].length; c++) {
           if (!this.current.shape[r][c]) continue;
           const py = this.current.y + r;
-          if (py >= 0) drawCell(ctx, (this.current.x + c) * CELL, py * CELL, CELL, this.current.color);
+          if (py >= 0) drawCell(ctx, (this.current.x + c) * cell, py * cell, cell, this.current.color);
         }
       }
     }
@@ -300,13 +343,13 @@ class Game {
     ctx.fillStyle = '#0a0a12';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     if (!piece) return;
-    const mini = 22;
-    const ox = Math.floor((canvas.width - piece.shape[0].length * mini) / 2);
-    const oy = Math.floor((canvas.height - piece.shape.length * mini) / 2);
+    const m = this.miniSize;
+    const ox = Math.floor((canvas.width - piece.shape[0].length * m) / 2);
+    const oy = Math.floor((canvas.height - piece.shape.length * m) / 2);
     for (let r = 0; r < piece.shape.length; r++) {
       for (let c = 0; c < piece.shape[r].length; c++) {
         if (!piece.shape[r][c]) continue;
-        drawCell(ctx, ox + c * mini, oy + r * mini, mini, piece.color);
+        drawCell(ctx, ox + c * m, oy + r * m, m, piece.color);
       }
     }
   }
