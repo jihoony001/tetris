@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>테트리스</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-container">
+
+    <!-- Left panel: Hold + Controls -->
+    <div id="side-left" class="side-panel">
+      <div class="panel-box">
+        <div class="panel-title">HOLD</div>
+        <canvas id="hold-canvas" width="120" height="100"></canvas>
+      </div>
+      <div class="panel-box controls-hint">
+        <div><span>← →</span> Move</div>
+        <div><span>↑ Z</span> Rotate</div>
+        <div><span>↓</span> Soft Drop</div>
+        <div><span>Space</span> Drop</div>
+        <div><span>C</span> Hold</div>
+        <div><span>P</span> Pause</div>
+      </div>
+    </div>
+
+    <!-- Main board -->
+    <div id="board-wrapper">
+      <canvas id="board" width="300" height="600"></canvas>
+      <div id="overlay">
+        <h1 id="overlay-title">TETRIS</h1>
+        <button id="btn-start">START</button>
+      </div>
+    </div>
+
+    <!-- Right panel: Next + Score + Buttons -->
+    <div id="side-right" class="side-panel">
+      <div class="panel-box">
+        <div class="panel-title">NEXT</div>
+        <canvas id="next-canvas" width="120" height="100"></canvas>
+      </div>
+      <div class="panel-box score-grid">
+        <div class="score-item">
+          <div class="score-label">SCORE</div>
+          <div id="score" class="score-value">0</div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">BEST</div>
+          <div id="highscore" class="score-value">0</div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">LEVEL</div>
+          <div id="level" class="score-value">1</div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">LINES</div>
+          <div id="lines" class="score-value">0</div>
+        </div>
+      </div>
+      <div class="panel-box btn-group">
+        <button id="btn-pause" disabled>PAUSE</button>
+        <button id="btn-mute" data-muted="false">🔊 SOUND</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Mobile touch controls (visible on small screens) -->
+  <div id="mobile-controls">
+    <div class="mrow">
+      <button id="btn-mleft"   class="mctrl">◀</button>
+      <button id="btn-mrotate" class="mctrl">↺</button>
+      <button id="btn-mright"  class="mctrl">▶</button>
+    </div>
+    <div class="mrow">
+      <button id="btn-mhold"   class="mctrl">HOLD</button>
+      <button id="btn-mdown"   class="mctrl">▼</button>
+      <button id="btn-mdrop"   class="mctrl">⬇⬇</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
